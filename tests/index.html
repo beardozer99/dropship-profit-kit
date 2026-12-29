@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Tests: Dropship Profit Kit</title>
+<style>body{font:16px/1.6 system-ui,sans-serif;max-width:44rem;margin:2rem auto;padding:0 1rem}.bad{color:#b3261e;font-weight:600}</style>
+</head>
+<body>
+<h1 id="summary">Running…</h1>
+<ul id="list"></ul>
+<script src="../src/engine.js"></script>
+<script src="../src/catalog.js"></script>
+<script src="cases.js"></script>
+<script>
+  const results = runCases();
+  const failed = results.filter(r => !r.ok).length;
+  document.getElementById('summary').textContent = (results.length - failed) + ' passed, ' + failed + ' failed';
+  results.forEach(r => {
+    const li = document.createElement('li');
+    li.textContent = r.ok ? r.name : 'FAILED ' + r.name + ': ' + r.error;
+    if (!r.ok) li.className = 'bad';
+    document.getElementById('list').append(li);
+  });
+</script>
+</body>
+</html>
