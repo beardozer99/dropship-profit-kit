@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dropship Profit Kit</title>
+<meta name="description" content="Free, open-source profit calculator, ad test checker and catalog pricing tool for dropshippers.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="src/style.css">
+</head>
+<body>
+<header class="top">
+  <div>
+    <h1>Dropship Profit Kit</h1>
+    <p>See what you really keep from each order. Nothing you type leaves your browser.</p>
+  </div>
+  <label class="currency">Currency
+    <select id="currency">
+      <option>USD</option><option>EUR</option><option>GBP</option><option>CAD</option><option>AUD</option><option>NZD</option>
+    </select>
+  </label>
+</header>
+
+<main>
+  <section class="split" aria-labelledby="calc-title">
+    <form id="settings" autocomplete="off">
+      <h2 id="calc-title">Your product</h2>
+      <fieldset>
+        <legend>What the customer pays</legend>
+        <label>Selling price <input name="price" type="number" min="0" step="0.01" inputmode="decimal"></label>
+        <label>Shipping you charge <input name="shippingCharged" type="number" min="0" step="0.01" inputmode="decimal"></label>
+      </fieldset>
+      <fieldset>
+        <legend>What the order costs you</legend>
+        <label>Product cost <input name="productCost" type="number" min="0" step="0.01" inputmode="decimal"></label>
+        <label>Supplier shipping <input name="supplierShipping" type="number" min="0" step="0.01" inputmode="decimal"></label>
+        <label>Duties and other costs <input name="otherCosts" type="number" min="0" step="0.01" inputmode="decimal"></label>
+        <label>Ad cost per order <input name="adCost" type="number" min="0" step="0.01" inputmode="decimal"></label>
+      </fieldset>
+      <fieldset>
+        <legend>Fees, refunds and tax</legend>
+        <label>Payment fee, % <input name="feePercent" type="number" min="0" max="100" step="0.01" inputmode="decimal"></label>
+        <label>Payment fee, fixed <input name="feeFixed" type="number" min="0" step="0.01" inputmode="decimal"></label>
+        <label>Store platform fee, % <input name="platformPercent" type="number" min="0" max="100" step="0.01" inputmode="decimal"></label>
+        <label>Orders refunded, % <input name="refundPercent" type="number" min="0" max="100" step="0.1" inputmode="decimal"></label>
+        <label>VAT or tax inside your price, % <input name="taxPercent" type="number" min="0" step="0.1" inputmode="decimal"></label>
+        <label>Profit margin you want, % <input name="targetMargin" type="number" min="0" max="100" step="1" inputmode="decimal"></label>
+      </fieldset>
+      <button type="button" id="reset" class="quiet">Reset to example numbers</button>
+    </form>
+
+    <div class="results">
+      <div class="receipt" aria-live="polite">
+        <h2>Average order</h2>
+        <dl id="receipt"></dl>
+        <p id="receipt-note"></p>
+      </div>
+      <dl class="facts" id="facts"></dl>
+    </div>
+  </section>
+
+  <section aria-labelledby="ads-title">
+    <h2 id="ads-title">Is my ad test working?</h2>
+    <p class="lead">Enter what you have spent so far. This tells you whether the result is a real signal or could still be luck.</p>
+    <div class="ad-inputs">
+      <label>Ad spend so far <input id="spend" type="number" min="0" step="0.01" inputmode="decimal"></label>
+      <label>Orders from those ads <input id="orders" type="number" min="0" max="1000000" step="1" inputmode="numeric"></label>
+    </div>
+    <div id="verdict" class="verdict" aria-live="polite"></div>
+  </section>
+
+  <section aria-labelledby="bulk-title">
+    <h2 id="bulk-title">Check your whole catalog</h2>
+    <p class="lead">Open a Shopify product export, or any CSV with <b>Title</b>, <b>Price</b> and <b>Cost</b> columns. It uses the fees, ad cost, refunds and target margin you set above.</p>
+    <div class="bulk-actions">
+      <label class="button" for="file">Open CSV</label>
+      <input id="file" type="file" accept=".csv,text/csv">
+      <button type="button" id="sample" class="quiet">Try sample products</button>
+      <label>Suggested prices end in
+        <select id="ending">
+          <option value="99">.99</option><option value="95">.95</option><option value="0">.00</option><option value="">Any</option>
+        </select>
+      </label>
+    </div>
+    <p id="bulk-message" role="status"></p>
+    <div id="bulk-result" hidden>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Catalog results">
+        <table>
+          <thead><tr><th>Product</th><th>Price</th><th>Cost</th><th>Profit</th><th>Margin</th><th>Break-even ROAS</th><th>Suggested price</th><th>Status</th></tr></thead>
+          <tbody id="rows"></tbody>
+        </table>
+      </div>
+      <button type="button" id="download">Download results</button>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p>Free and open source under the MIT license. These are estimates, not tax or financial advice.</p>
+</footer>
+
+<script src="src/engine.js"></script>
+<script src="src/catalog.js"></script>
+<script src="src/app.js"></script>
+</body>
+</html>
